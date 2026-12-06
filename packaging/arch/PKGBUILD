@@ -12,7 +12,7 @@ makedepends=('make')
 backup=('etc/flux-pro-display.conf')
 install=flux-pro-display.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')  # replace with `updpkgsums` output once the v$pkgver tag exists
+sha256sums=('de0af108647ee59a8cbc4ff380b6b0bc20cf2bb56f036c39578f783639fa0a4b')
 
 check() {
   cd "$pkgname-$pkgver"
