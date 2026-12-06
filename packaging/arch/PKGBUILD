@@ -1,6 +1,6 @@
 # Maintainer: mattcarney <2947259+mattcarney@users.noreply.github.com>
 pkgname=flux-pro-display
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Show CPU/GPU temperature on the Antec Flux Pro case display"
 arch=('any')
@@ -12,7 +12,7 @@ makedepends=('make')
 backup=('etc/flux-pro-display.conf')
 install=flux-pro-display.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('de0af108647ee59a8cbc4ff380b6b0bc20cf2bb56f036c39578f783639fa0a4b')
+sha256sums=('535c53f2b78756bc7a900ea1707fc2f532a33e5ff9e6f7f1da3a2dbd112b8221')
 
 check() {
   cd "$pkgname-$pkgver"
