@@ -22,7 +22,8 @@ check() {
 package() {
   cd "$pkgname-$pkgver"
   make install DESTDIR="$pkgdir" PREFIX=/usr \
-    UNITDIR=/usr/lib/systemd/system UDEVDIR=/usr/lib/udev/rules.d
+    UNITDIR=/usr/lib/systemd/system UDEVDIR=/usr/lib/udev/rules.d \
+    SYSUSERSDIR=/usr/lib/sysusers.d
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }

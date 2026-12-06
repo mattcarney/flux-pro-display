@@ -1,1 +1,3 @@
-SUBSYSTEM=="usb", ATTR{idVendor}=="2022", ATTR{idProduct}=="0522", MODE="0660", TAG+="uaccess"
+# Only the flux-pro-display service user may write to the case display.
+# To run the tool by hand without sudo: sudo usermod -aG flux-pro-display $USER
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="2022", ATTR{idProduct}=="0522", GROUP="flux-pro-display", MODE="0660"

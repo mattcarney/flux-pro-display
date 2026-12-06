@@ -10,11 +10,51 @@ EnvironmentFile=-@SYSCONFDIR@/flux-pro-display.conf
 ExecStart=@BINDIR@/flux-pro-display $FLUX_ARGS
 Restart=always
 RestartSec=5
-# Hardening: needs raw USB + /dev/nvidia* access, nothing else
+
+# --- Privileges: unprivileged system user, no capabilities at all ---
+User=flux-pro-display
+Group=flux-pro-display
+CapabilityBoundingSet=
+AmbientCapabilities=
+NoNewPrivileges=yes
+RestrictSUIDSGID=yes
+
+# --- Devices: only the USB display and the NVIDIA control nodes ---
+DevicePolicy=closed
+DeviceAllow=char-usb_device rw
+DeviceAllow=char-nvidia rw
+
+# --- Filesystem: everything read-only, no home dirs, private /tmp ---
 ProtectSystem=strict
 ProtectHome=yes
 PrivateTmp=yes
-NoNewPrivileges=yes
+ProtectProc=invisible
+UMask=0077
+
+# --- Kernel and system: no tampering possible ---
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+KeyringMode=private
+
+# --- Network: none (netlink only, which libusb uses for device events) ---
+PrivateNetwork=yes
+IPAddressDeny=any
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+
+# --- System calls: only what a normal service needs ---
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
 
 [Install]
 WantedBy=multi-user.target

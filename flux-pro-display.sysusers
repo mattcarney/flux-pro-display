@@ -1,0 +1,2 @@
+# System user the display service runs as (no login, no home)
+u flux-pro-display - "Antec Flux Pro display" - -

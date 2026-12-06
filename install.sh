@@ -17,6 +17,8 @@ sudo rm -f /usr/local/bin/flux_display.py
 
 make
 sudo make install
+# Create the unprivileged service user before udev hands it the device
+sudo systemd-sysusers /etc/sysusers.d/flux-pro-display.conf
 sudo udevadm control --reload-rules
 sudo udevadm trigger --attr-match=idVendor=2022 --attr-match=idProduct=0522 || true
 sudo systemctl daemon-reload

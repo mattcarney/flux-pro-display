@@ -23,7 +23,7 @@ import signal
 import sys
 import time
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 VID, PID = 0x2022, 0x0522
 INTERFACE = 0

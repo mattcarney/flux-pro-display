@@ -1,12 +1,17 @@
 name: test
 on: [push, pull_request]
+
+# Read-only token: this workflow never needs to write to the repo
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      # Pinned to an exact commit (v4.2.2) so a moved tag can't change what runs
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          python-version: "3.x"
+          persist-credentials: false
       - run: make test
-      - run: make && grep -q '/usr/local/bin/flux-pro-display' flux-pro-display.service
+      - run: make && grep -q '^User=flux-pro-display' flux-pro-display.service
