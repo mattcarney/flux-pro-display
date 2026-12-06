@@ -1,0 +1,28 @@
+# Maintainer: mattcarney <2947259+mattcarney@users.noreply.github.com>
+pkgname=flux-pro-display
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="Show CPU/GPU temperature on the Antec Flux Pro case display"
+arch=('any')
+url="https://github.com/mattcarney/flux-pro-display"
+license=('MIT')
+depends=('python' 'libusb')
+optdepends=('nvidia-utils: NVIDIA GPU temperature')
+makedepends=('make')
+backup=('etc/flux-pro-display.conf')
+install=flux-pro-display.install
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')  # replace with `updpkgsums` output once the v$pkgver tag exists
+
+check() {
+  cd "$pkgname-$pkgver"
+  make test
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  make install DESTDIR="$pkgdir" PREFIX=/usr \
+    UNITDIR=/usr/lib/systemd/system UDEVDIR=/usr/lib/udev/rules.d
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

@@ -1,0 +1,12 @@
+post_install() {
+  echo ">> Enable the display with:  sudo systemctl enable --now flux-pro-display"
+  echo ">> Settings: /etc/flux-pro-display.conf  (see: flux-pro-display --list-sensors)"
+}
+
+post_upgrade() {
+  systemctl try-restart flux-pro-display.service 2>/dev/null || true
+}
+
+pre_remove() {
+  systemctl disable --now flux-pro-display.service 2>/dev/null || true
+}

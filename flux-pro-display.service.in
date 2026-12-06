@@ -1,0 +1,20 @@
+[Unit]
+Description=Antec Flux Pro case temperature display
+Documentation=https://github.com/mattcarney/flux-pro-display
+After=nvidia-persistenced.service
+
+[Service]
+Type=simple
+Environment=FLUX_ARGS=
+EnvironmentFile=-@SYSCONFDIR@/flux-pro-display.conf
+ExecStart=@BINDIR@/flux-pro-display $FLUX_ARGS
+Restart=always
+RestartSec=5
+# Hardening: needs raw USB + /dev/nvidia* access, nothing else
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+__pycache__/
+/flux-pro-display.service
+# makepkg output
+packaging/arch/src/
+packaging/arch/pkg/
+packaging/arch/*.tar.*
+packaging/arch/*.pkg.tar.zst
